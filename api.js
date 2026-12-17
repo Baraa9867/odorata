@@ -1,11 +1,9 @@
+
 const DEFAULT_RATE = 158.75;
 const SHEET_ID = "10yI7gdM9KNwPUOvmUWQrh0qlqln1QeRfhbjmPFTH9OQ";
 
 const SP_TODAY_API_URL =
-  "https://api-v2.sp-today.com/api/v1/currency/usd?lang=en";
-
-const SP_TODAY_API_KEY =
-  "e28110cbe8bc03e3f679f483b20c4e23";
+  "https://yellow-firefly-75ea.salimoroyal.workers.dev";
 
 const PERFUME_DATA = {
   "men": [
@@ -132,7 +130,6 @@ let state = {
 
 try {
   const savedRate = localStorage.getItem("odorata_rate");
-
   if (savedRate && !isNaN(parseFloat(savedRate))) {
     state.rate = parseFloat(savedRate);
   }
@@ -157,10 +154,7 @@ rateInput.value = state.rate;
 function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.remove("opacity-0");
-
-  setTimeout(() => {
-    toastEl.classList.add("opacity-0");
-  }, 2400);
+  setTimeout(() => toastEl.classList.add("opacity-0"), 2400);
 }
 
 function formatPriceCell(usd) {
@@ -176,24 +170,10 @@ function formatPriceCell(usd) {
   }
 
   if (state.curr === "both_old") {
-    return `
-      <div class="text-[11px] text-stone-300 font-semibold border-b border-stone-800 pb-0.5 mb-0.5" dir="ltr">
-        $${usd.toFixed(2)}
-      </div>
-      <div class="font-bold text-amber-200 text-xs">
-        ${oldSyp.toLocaleString("en-US")} ل.س
-      </div>
-    `;
+    return `<div class="text-[11px] text-stone-300 font-semibold border-b border-stone-800 pb-0.5 mb-0.5" dir="ltr">$${usd.toFixed(2)}</div><div class="font-bold text-amber-200 text-xs">${oldSyp.toLocaleString("en-US")} ل.س</div>`;
   }
 
-  return `
-    <div class="text-[11px] text-stone-300 font-semibold border-b border-stone-800 pb-0.5 mb-0.5" dir="ltr">
-      $${usd.toFixed(2)}
-    </div>
-    <div class="font-bold text-amber-200 text-xs">
-      ${newSyp.toLocaleString("en-US")} ل.س
-    </div>
-  `;
+  return `<div class="text-[11px] text-stone-300 font-semibold border-b border-stone-800 pb-0.5 mb-0.5" dir="ltr">$${usd.toFixed(2)}</div><div class="font-bold text-amber-200 text-xs">${newSyp.toLocaleString("en-US")} ل.س</div>`;
 }
 
 function getRows() {
@@ -209,21 +189,9 @@ function getRows() {
       const [no, status, name, p100, p250, p500, p1000] = item;
 
       if (state.newOnly && status !== "جديد") return;
+      if (q && !name.toLowerCase().includes(q) && !no.includes(q)) return;
 
-      if (q && !name.toLowerCase().includes(q) && !no.includes(q)) {
-        return;
-      }
-
-      list.push({
-        cat: c,
-        no,
-        status,
-        name,
-        p100,
-        p250,
-        p500,
-        p1000
-      });
+      list.push({ cat: c, no, status, name, p100, p250, p500, p1000 });
     });
   });
 
@@ -260,26 +228,10 @@ function renderTable() {
         <td class="py-2.5 px-3 text-center text-stone-400 font-semibold" dir="ltr">${r.no}</td>
         <td class="py-2.5 px-3 text-xs text-stone-400 whitespace-nowrap">${CAT_LABELS[r.cat]}${newBadge}</td>
         <td class="py-2.5 px-3 font-medium text-stone-100">${r.name}</td>
-
-        <td class="py-2 px-2 text-center cursor-pointer hover:bg-stone-700/40 rounded"
-            data-add='${JSON.stringify({name: r.name, grams: 100, usd: r.p100})}'>
-          ${formatPriceCell(r.p100)}
-        </td>
-
-        <td class="py-2 px-2 text-center cursor-pointer hover:bg-stone-700/40 rounded"
-            data-add='${JSON.stringify({name: r.name, grams: 250, usd: r.p250})}'>
-          ${formatPriceCell(r.p250)}
-        </td>
-
-        <td class="py-2 px-2 text-center cursor-pointer hover:bg-stone-700/40 rounded"
-            data-add='${JSON.stringify({name: r.name, grams: 500, usd: r.p500})}'>
-          ${formatPriceCell(r.p500)}
-        </td>
-
-        <td class="py-2 px-2 text-center cursor-pointer hover:bg-stone-700/40 rounded"
-            data-add='${JSON.stringify({name: r.name, grams: 1000, usd: r.p1000})}'>
-          ${formatPriceCell(r.p1000)}
-        </td>
+        <td class="py-2 px-2 text-center cursor-pointer hover:bg-stone-700/40 rounded" data-add='${JSON.stringify({name: r.name, grams: 100, usd: r.p100})}'>${formatPriceCell(r.p100)}</td>
+        <td class="py-2 px-2 text-center cursor-pointer hover:bg-stone-700/40 rounded" data-add='${JSON.stringify({name: r.name, grams: 250, usd: r.p250})}'>${formatPriceCell(r.p250)}</td>
+        <td class="py-2 px-2 text-center cursor-pointer hover:bg-stone-700/40 rounded" data-add='${JSON.stringify({name: r.name, grams: 500, usd: r.p500})}'>${formatPriceCell(r.p500)}</td>
+        <td class="py-2 px-2 text-center cursor-pointer hover:bg-stone-700/40 rounded" data-add='${JSON.stringify({name: r.name, grams: 1000, usd: r.p1000})}'>${formatPriceCell(r.p1000)}</td>
       </tr>
     `;
   }).join("");
@@ -298,54 +250,28 @@ function renderQuote() {
 
   let disc = 0;
 
-  if (totalGrams >= 5000) {
-    disc = 0.13;
-  } else if (totalGrams >= 2000) {
-    disc = 0.10;
-  } else if (totalGrams >= 1000) {
-    disc = 0.05;
-  }
+  if (totalGrams >= 5000) disc = 0.13;
+  else if (totalGrams >= 2000) disc = 0.10;
+  else if (totalGrams >= 1000) disc = 0.05;
 
   const finalUsd = rawUsd * (1 - disc);
   const finalNewSyp = Math.round(finalUsd * state.rate);
-
   const discText = disc > 0
     ? ` (حسم ${Math.round(disc * 100)}%)`
     : "";
 
-  quoteSummary.innerHTML = `
-    ${state.cart.length} صنف &bull;
-    الوزن:
-    <strong>${(totalGrams / 1000).toFixed(2)} كغ</strong>
-    ${discText}
-    &bull;
-    الصافي:
-    <strong class="text-amber-200">
-      ${finalNewSyp.toLocaleString("en-US")} ل.س جديدة
-    </strong>
-    (<span dir="ltr">$${finalUsd.toFixed(2)}</span>)
-  `;
+  quoteSummary.innerHTML =
+    `${state.cart.length} صنف &bull; الوزن: <strong>${(totalGrams / 1000).toFixed(2)} كغ</strong>${discText} &bull; الصافي: <strong class="text-amber-200">${finalNewSyp.toLocaleString("en-US")} ل.س جديدة</strong> (<span dir="ltr">$${finalUsd.toFixed(2)}</span>)`;
 
   copyQuoteBtn.disabled = false;
   clearQuoteBtn.disabled = false;
 }
 
-/*
-  استخراج سعر الدولار من استجابة SP Today API.
-
-  حسب التوثيق:
-  data.currency.cities.damascus.sell
-
-  السعر القادم بالليرة القديمة يتم تحويله
-  إلى الليرة الجديدة بقسمته على 100.
-*/
 function extractSpTodayRate(payload) {
+  // Documented response: data.currency.cities.damascus.sell
   if (payload?.ok !== true) {
     const apiMessage = payload?.error?.message;
-
-    throw new Error(
-      apiMessage || "رفض API الطلب أو أعاد استجابة غير صحيحة"
-    );
+    throw new Error(apiMessage || "رفض API الطلب أو أعاد استجابة غير صحيحة");
   }
 
   const rawRate = Number(
@@ -358,27 +284,21 @@ function extractSpTodayRate(payload) {
     );
   }
 
-  return rawRate > 1000
-    ? rawRate / 100
-    : rawRate;
+  // API returns the old SYP scale; the app uses new SYP.
+  return rawRate > 1000 ? rawRate / 100 : rawRate;
 }
 
-/*
-  الاتصال بـ SP Today API وتحديث سعر الدولار.
-*/
 async function syncFromSheet() {
-  const syncBtn = document.getElementById("syncBtn");
-
   syncBadge.textContent = "جاري الاتصال بـ API...";
 
+  const syncBtn = document.getElementById("syncBtn");
   syncBtn.disabled = true;
-  syncBtn.textContent = "جاري التحديث...";
+  syncBtn.classList.add("opacity-50", "cursor-not-allowed");
 
   try {
     const res = await fetch(SP_TODAY_API_URL, {
       method: "GET",
       headers: {
-        "X-API-Key": SP_TODAY_API_KEY,
         "Accept": "application/json"
       }
     });
@@ -387,64 +307,60 @@ async function syncFromSheet() {
 
     try {
       data = await res.json();
-    } catch (e) {
-      throw new Error("تعذر قراءة استجابة API بصيغة JSON");
+    } catch (_) {
+      throw new Error(`استجابة غير صالحة من API (HTTP ${res.status})`);
     }
 
     if (!res.ok) {
-      const apiMessage = data?.error?.message;
-
-      throw new Error(
-        apiMessage || `فشل الاتصال: HTTP ${res.status}`
-      );
+      const apiMessage = data?.error?.message || `HTTP ${res.status}`;
+      throw new Error(apiMessage);
     }
 
     const apiRate = extractSpTodayRate(data);
 
-    // تحديث سعر الدولار
     state.rate = apiRate;
     rateInput.value = apiRate;
 
-    // حفظ السعر الجديد
     try {
       localStorage.setItem("odorata_rate", String(apiRate));
-    } catch (e) {}
+    } catch (e) {
+      console.warn("تعذر حفظ سعر الصرف محلياً:", e);
+    }
 
-    // قراءة تاريخ آخر تحديث من API
-    const updatedAt = data?.data?.currency?.updated_at;
+    const updatedAt =
+      data?.data?.currency?.updated_at ||
+      data?.data?.updated_at;
 
     state.date = updatedAt
-      ? updatedAt.slice(0, 10)
+      ? String(updatedAt).slice(0, 10)
       : new Date().toISOString().slice(0, 10);
 
     rateDateEl.textContent = state.date;
 
-    // إعادة حساب الأسعار وعرضها
     renderTable();
     renderQuote();
 
     syncBadge.innerHTML =
       `متصل بـ API: <span dir="ltr">${state.date}</span>`;
 
-    showToast(
-      `تم تحديث سعر الدولار بنجاح: ${apiRate.toFixed(2)} ل.س جديدة`
-    );
+    showToast(`تم تحديث سعر الدولار: ${apiRate.toFixed(2)} ل.س جديدة`);
 
   } catch (apiErr) {
-    console.error("SP Today API Error:", apiErr);
+    console.error("SP-Today API error:", apiErr);
 
-    syncBadge.innerHTML =
-      `آخر سعر محفوظ: <span dir="ltr">${state.date}</span>`;
+    syncBadge.textContent =
+      `تعذر التحديث — آخر سعر محفوظ: ${state.date}`;
 
-    showToast(`فشل تحديث السعر: ${apiErr.message}`);
+    showToast(
+      `فشل تحديث السعر: ${apiErr.message || "خطأ غير معروف"}`
+    );
 
   } finally {
     syncBtn.disabled = false;
-    syncBtn.textContent = "تحديث من API الليرة اليوم";
+    syncBtn.classList.remove("opacity-50", "cursor-not-allowed");
   }
 }
 
-// تغيير السعر يدوياً
 rateInput.addEventListener("input", () => {
   const v = parseFloat(rateInput.value);
 
@@ -460,7 +376,6 @@ rateInput.addEventListener("input", () => {
   }
 });
 
-// استعادة السعر الافتراضي
 document.getElementById("resetRateBtn").addEventListener("click", () => {
   state.rate = DEFAULT_RATE;
   rateInput.value = DEFAULT_RATE;
@@ -475,19 +390,16 @@ document.getElementById("resetRateBtn").addEventListener("click", () => {
   showToast("تمت استعادة السعر الافتراضي");
 });
 
-// البحث
 searchInput.addEventListener("input", () => {
   state.search = searchInput.value;
   renderTable();
 });
 
-// عرض المنتجات الجديدة فقط
 newOnlyCheck.addEventListener("change", () => {
   state.newOnly = newOnlyCheck.checked;
   renderTable();
 });
 
-// تصفية الأقسام
 document.querySelectorAll(".cat-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     state.cat = btn.dataset.cat;
@@ -502,7 +414,6 @@ document.querySelectorAll(".cat-btn").forEach(btn => {
   });
 });
 
-// تغيير العملة المعروضة
 document.querySelectorAll(".curr-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     state.curr = btn.dataset.curr;
@@ -517,7 +428,6 @@ document.querySelectorAll(".curr-btn").forEach(btn => {
   });
 });
 
-// إضافة منتج إلى عرض السعر
 tableBody.addEventListener("click", (e) => {
   const cell = e.target.closest("td[data-add]");
 
@@ -528,17 +438,14 @@ tableBody.addEventListener("click", (e) => {
   state.cart.push(item);
 
   renderQuote();
-
   showToast(`تمت إضافة ${item.name} (${item.grams}g)`);
 });
 
-// مسح عرض السعر
 clearQuoteBtn.addEventListener("click", () => {
   state.cart = [];
   renderQuote();
 });
 
-// نسخ عرض السعر
 copyQuoteBtn.addEventListener("click", () => {
   if (!state.cart.length) return;
 
@@ -547,13 +454,9 @@ copyQuoteBtn.addEventListener("click", () => {
 
   let disc = 0;
 
-  if (totalGrams >= 5000) {
-    disc = 0.13;
-  } else if (totalGrams >= 2000) {
-    disc = 0.10;
-  } else if (totalGrams >= 1000) {
-    disc = 0.05;
-  }
+  if (totalGrams >= 5000) disc = 0.13;
+  else if (totalGrams >= 2000) disc = 0.10;
+  else if (totalGrams >= 1000) disc = 0.05;
 
   const finalUsd = rawUsd * (1 - disc);
   const finalNewSyp = Math.round(finalUsd * state.rate);
@@ -579,14 +482,11 @@ copyQuoteBtn.addEventListener("click", () => {
   }
 });
 
-// طريقة بديلة لنسخ النص
 function fallbackCopy(text) {
   const ta = document.createElement("textarea");
 
   ta.value = text;
-
   document.body.appendChild(ta);
-
   ta.select();
 
   try {
@@ -597,15 +497,12 @@ function fallbackCopy(text) {
   document.body.removeChild(ta);
 }
 
-// الطباعة
 document.getElementById("printBtn").addEventListener("click", () => {
   window.print();
 });
 
-// تحديث سعر الدولار عند الضغط على الزر
 document.getElementById("syncBtn").addEventListener("click", syncFromSheet);
 
-// التشغيل الأولي
 renderTable();
 renderQuote();
 syncFromSheet();
