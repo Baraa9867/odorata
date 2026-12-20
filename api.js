@@ -1,115 +1,11 @@
+```javascript
 const DEFAULT_RATE = 158.75;
-const SHEET_ID = "10yI7gdM9KNwPUOvmUWQrh0qlqln1QeRfhbjmPFTH9OQ";
 
 const SP_TODAY_API_URL =
   "https://yellow-firefly-75ea.salimoroyal.workers.dev";
 
-const PERFUME_DATA = {
-  "men": [
-    ["01", "", "2 سكسي / كارولينا هيرير", 7.09, 17.74, 35.47, 70.94],
-    ["02", "", "2 في آي بي / كارولينا هيريرا", 5.38, 13.46, 26.9, 53.82],
-    ["03", "", "اسكندل / جان بول غوتيه", 6.58, 16.45, 32.9, 65.81],
-    ["04", "", "أفينتوس / كريد", 5.9, 14.74, 29.48, 58.96],
-    ["05", "جديد", "أكوا دي جيو / جورجيو أرماني", 7.05, 17.63, 35.25, 70.5],
-    ["06", "", "ألتراميل / جان بول غوتيه", 7.61, 19.02, 38.04, 76.08],
-    ["07", "", "انفكتوس / باكوربان", 5.72, 14.31, 28.62, 57.25],
-    ["08", "", "انفكتوس إنتنس / باكوربان", 5.72, 14.31, 28.62, 57.25],
-    ["09", "", "إيروس / فرزاتشي", 5.9, 14.74, 29.48, 58.96],
-    ["10", "", "إيمجنيشن / لويس فيتون VIP", 11.03, 27.58, 55.16, 110.32],
-    ["11", "", "بلاك إكس إس ليكسس / باكوربان", 6.75, 16.88, 33.76, 67.52],
-    ["12", "", "بلو دو شانيل \\ شانيل VIP", 9.32, 23.3, 46.6, 93.2],
-    ["13", "", "بلو دو شانيل / شانيل", 5.55, 13.88, 27.77, 55.53],
-    ["14", "", "بوس باتلد إنفنتي / هوجو بوس", 6.92, 17.31, 34.61, 69.23],
-    ["15", "", "تشالنج / لاكوست", 4.18, 10.46, 20.92, 41.84],
-    ["16", "", "جاكوار بلاك / جاكوار", 5.38, 13.46, 26.91, 53.82],
-    ["17", "", "جنتل مان / جيفنشي", 5.9, 14.74, 29.48, 58.96],
-    ["18", "جديد", "دنهل / ألفريد دنهل", 6.88, 17.2, 34.4, 68.8],
-    ["19", "", "دنهل ديزاير / دنهل", 4.62, 11.56, 23.11, 46.22],
-    ["20", "جديد", "ديور هوم إنتنس / ديور", 7.08, 17.7, 35.4, 70.8],
-    ["21", "", "ذات سنت إكسير / هوجو بوس", 6.41, 16.02, 32.05, 64.09],
-    ["22", "", "سترونجر وذ يو / أرماني", 6.58, 16.45, 32.9, 65.81],
-    ["23", "", "سترونجر وذ يو أبسولوتلي / أرماني", 5.21, 13.03, 26.05, 52.11],
-    ["24", "", "سترونجر وذ يو ليذر / أرماني", 6.58, 16.45, 32.9, 65.81],
-    ["25", "", "سوفاج / ديور", 6.58, 16.45, 32.9, 65.81],
-    ["26", "", "سوفاج / ديور / VIP", 8.81, 22.02, 44.03, 88.06],
-    ["27", "", "سيلفر سنت / جاك بوغارت", 6.41, 16.02, 32.05, 64.09],
-    ["28", "جديد", "سيلفر ماونتن ووتر / كريد", 7.65, 19.13, 38.25, 76.5],
-    ["29", "جديد", "شاهين / أودوراتا", 6.5, 16.25, 32.5, 65.0],
-    ["30", "", "فويج / نوتيكا VIP", 6.92, 17.31, 34.61, 69.23],
-    ["31", "", "فويج / نوتيكا", 3.84, 9.6, 19.21, 38.41],
-    ["32", "", "لاكوست وايت / لاكوست", 5.21, 13.03, 26.05, 52.11],
-    ["33", "", "لو مال / جان بول غوتيه", 5.38, 13.46, 26.91, 53.82],
-    ["34", "", "مون بلان ليجند / مون بلان", 5.55, 13.88, 27.77, 55.53],
-    ["35", "", "هوجو / هوجو بوس", 5.9, 14.74, 29.48, 58.96],
-    ["36", "", "هوجو إنرجايز / هوجو بوس", 8.29, 20.73, 41.46, 82.93],
-    ["37", "", "واي / إيف سان لوران", 5.72, 14.31, 28.62, 57.25],
-    ["38", "", "ون مليون / باكوريان", 5.21, 13.03, 26.05, 52.11],
-    ["39", "", "ون مليون إكسير / باكوريان", 5.9, 14.74, 29.48, 58.96],
-    ["40", "جديد", "دراكار نوار / جاي لاروش", 6.65, 16.63, 33.25, 66.5],
-    ["41", "جديد", "ديفوشن / دولشي جابانا", 7.5, 18.75, 37.5, 75.0],
-    ["42", "جديد", "فهرنهايت / ديور", 6.38, 17.06, 34.13, 68.25]
-  ],
-
-  "women": [
-    ["01", "", "2 سكسي / كارولينا هيريرا", 7.27, 18.16, 36.33, 72.65],
-    ["02", "", "2 في آي بي / كارولينا هيريرا", 6.92, 17.31, 34.61, 69.23],
-    ["03", "", "اسكندل / جان بول غوتيه", 9.15, 22.87, 45.74, 91.49],
-    ["04", "", "أولمبيا / باكوربان", 4.7, 11.74, 23.49, 46.97],
-    ["05", "", "إيدول / لانكوم", 6.07, 15.17, 30.33, 60.67],
-    ["06", "", "إيدول / لانكوم / VIP", 8.63, 21.59, 43.17, 86.35],
-    ["07", "", "بارا فانيليا / فيكتوريا سيكرت", 4.01, 10.03, 20.06, 40.13],
-    ["08", "", "بربري لندن / بربري", 5.21, 13.03, 26.05, 52.11],
-    ["09", "", "بربري هير / بربري", 4.87, 12.17, 24.34, 48.69],
-    ["10", "", "بلاك أوبيوم / إيف سان لوران VIP", 7.44, 18.59, 37.18, 74.37],
-    ["11", "", "بلاك أوبيوم / إيف سان لوران", 5.04, 12.6, 25.2, 50.4],
-    ["12", "", "تريزور لانوي / لانكوم", 6.24, 15.6, 31.19, 62.38],
-    ["13", "", "جود جيرل / كارولينا هيريرا", 6.92, 17.31, 34.61, 69.23],
-    ["14", "", "جيمي شو / جيمي", 7.78, 19.45, 38.89, 77.79],
-    ["15", "", "روبيرتو كافالي / روبيرتو كافالي", 8.98, 22.44, 44.89, 89.77],
-    ["16", "", "روز فانيليا / مانسيرا", 5.38, 13.46, 26.91, 53.82],
-    ["17", "", "روكن ريو / إسكادا", 5.72, 14.31, 28.62, 57.25],
-    ["18", "", "سكرت شارم / فيكتوريا سيكرت", 6.41, 16.02, 32.05, 64.09],
-    ["19", "", "سكسي فور إيفر / فيكتوريا سيكرت", 4.35, 10.89, 21.77, 43.55],
-    ["20", "", "سي / جورجيو أرماني", 7.09, 17.74, 35.47, 70.94],
-    ["21", "", "غوتشي فلورا / غوتشي", 5.9, 14.74, 29.48, 58.96],
-    ["22", "جديد", "فنتازي", 6.24, 15.59, 31.18, 62.35],
-    ["23", "", "فيري سكسي ناو / فيكتوريا سيكرت", 7.61, 19.02, 38.04, 76.08],
-    ["24", "", "لا في بيل / لانكوم / VIP", 7.27, 18.16, 36.33, 72.65],
-    ["25", "", "لا في بيل / لانكوم", 5.38, 13.46, 26.91, 53.82],
-    ["26", "", "لوف إز هيفنلي / فيكتوريا سيكرت", 6.41, 16.02, 32.05, 64.09],
-    ["27", "", "ليبر / إيف سان لوران", 6.92, 17.31, 34.61, 69.23],
-    ["28", "", "ماي واي / جورجيو أرماني", 5.55, 13.88, 27.77, 55.53],
-    ["29", "", "مون سباركل / إسكادا", 5.72, 14.31, 28.62, 57.25]
-  ],
-
-  "oriental": [
-    ["01", "", "إربا بورا / سوسبيرو", 7.09, 17.74, 35.47, 70.94],
-    ["02", "", "ألف ليلة وليلة", 12.91, 32.29, 64.57, 129.15],
-    ["03", "", "بكارات روج", 7.95, 19.88, 39.75, 79.5],
-    ["04", "", "بلاك أوركيد / توم فورد", 7.27, 18.16, 36.33, 72.65],
-    ["05", "", "بيانكو لاتيه", 5.9, 14.74, 29.48, 58.96],
-    ["06", "", "توباكو فانيليا", 6.24, 15.6, 31.19, 62.38],
-    ["07", "", "خمرة / لطافة", 7.09, 17.74, 35.47, 70.94],
-    ["08", "جديد", "خمرة واحة", 7.82, 19.55, 39.1, 78.2],
-    ["09", "", "شمس الإمارات / خصوصي", 8.63, 21.59, 43.17, 86.35],
-    ["10", "", "عود بوكيه", 7.09, 17.74, 35.47, 70.94],
-    ["11", "", "عود كلمات", 9.83, 24.58, 49.17, 98.33],
-    ["12", "", "غرام", 6.92, 17.31, 34.61, 69.23],
-    ["13", "", "غوتشي عود", 6.41, 16.02, 32.05, 64.09],
-    ["14", "", "قصة / إمبريال فالي", 8.98, 22.44, 44.89, 89.77],
-    ["15", "", "ماجيك / الجزيرة", 7.09, 17.74, 35.47, 70.94],
-    ["16", "جديد", "مسك باودر", 9.79, 24.48, 48.95, 97.9],
-    ["17", "جديد", "مسك تفاح", 8.9, 22.25, 44.5, 89.0],
-    ["18", "جديد", "مسك توت", 9.79, 24.48, 48.95, 97.9],
-    ["19", "جديد", "مسك رمان", 8.72, 21.81, 43.61, 87.22],
-    ["20", "جديد", "مسك مانجو", 8.9, 22.25, 44.5, 89.0],
-    ["21", "", "مضاوي", 5.72, 14.31, 28.62, 57.25],
-    ["22", "جديد", "ميجامار", 8.53, 21.32, 42.64, 85.28],
-    ["23", "", "وايت عود", 6.75, 16.88, 33.76, 67.52],
-    ["24", "جديد", "وايت مسك", 7.48, 18.69, 37.38, 74.76],
-    ["25", "جديد", "أكسنتو / سوسبيرو", 8.4, 21.0, 42.0, 84.0]
-  ]
-};
+// أبقِ كائن PERFUME_DATA الأصلي هنا كما هو تماماً دون أي تعديل.
+// أبقِ CAT_LABELS الأصلي كما هو.
 
 const CAT_LABELS = {
   men: "رجالي",
@@ -152,19 +48,15 @@ function showToast(msg) {
   setTimeout(() => toastEl.classList.add("opacity-0"), 2400);
 }
 
-function getConvertedAmount(baseValue) {
-  return state.curr === "old"
-    ? Math.round(baseValue * state.rate * 100)
-    : Math.round(baseValue * state.rate);
-}
+function formatPriceCell(usd) {
+  const newSyp = Math.round(usd * state.rate);
+  const oldSyp = newSyp * 100;
 
-function getCurrencyLabel() {
-  return state.curr === "old" ? "ل.س قديمة" : "ل.س جديدة";
-}
+  if (state.curr === "old") {
+    return `<div class="font-bold text-amber-200">${oldSyp.toLocaleString("en-US")} ل.س قديمة</div>`;
+  }
 
-function formatPriceCell(baseValue) {
-  const amount = getConvertedAmount(baseValue);
-  return `<div class="font-bold text-amber-200">${amount.toLocaleString("en-US")} ل.س</div>`;
+  return `<div class="font-bold text-amber-200">${newSyp.toLocaleString("en-US")} ل.س جديدة</div>`;
 }
 
 function getRows() {
@@ -190,11 +82,15 @@ function getRows() {
 }
 
 function renderTable() {
-  const minPkg = getConvertedAmount(1.5);
-  const maxPkg = getConvertedAmount(3.0);
+  const minPkg = Math.round(1.5 * state.rate);
+  const maxPkg = Math.round(3.0 * state.rate);
+
+  const minValue = state.curr === "old" ? minPkg * 100 : minPkg;
+  const maxValue = state.curr === "old" ? maxPkg * 100 : maxPkg;
+  const currencyLabel = state.curr === "old" ? "قديمة" : "جديدة";
 
   pkgNoteSyp.textContent =
-    `${minPkg.toLocaleString("en-US")} إلى ${maxPkg.toLocaleString("en-US")} ${getCurrencyLabel()}`;
+    `${minValue.toLocaleString("en-US")} إلى ${maxValue.toLocaleString("en-US")} ل.س ${currencyLabel}`;
 
   const rows = getRows();
 
@@ -225,6 +121,25 @@ function renderTable() {
   }).join("");
 }
 
+function calculateDiscount(totalGrams) {
+  if (totalGrams >= 5000) return 0.13;
+  if (totalGrams >= 2000) return 0.10;
+  if (totalGrams >= 1000) return 0.05;
+  return 0;
+}
+
+function getCartTotals() {
+  const totalGrams = state.cart.reduce((s, x) => s + x.grams, 0);
+  const rawTotal = state.cart.reduce((s, x) => s + x.usd, 0);
+  const discount = calculateDiscount(totalGrams);
+  const finalTotal = rawTotal * (1 - discount);
+
+  const multiplier = state.curr === "old" ? 100 : 1;
+  const totalSyp = Math.round(finalTotal * state.rate * multiplier);
+
+  return { totalGrams, discount, totalSyp };
+}
+
 function renderQuote() {
   if (!state.cart.length) {
     quoteSummary.textContent = "اختر أي وزن من الجدول لإضافته";
@@ -233,23 +148,16 @@ function renderQuote() {
     return;
   }
 
-  const totalGrams = state.cart.reduce((s, x) => s + x.grams, 0);
-  const rawBase = state.cart.reduce((s, x) => s + x.usd, 0);
+  const { totalGrams, discount, totalSyp } = getCartTotals();
 
-  let disc = 0;
-
-  if (totalGrams >= 5000) disc = 0.13;
-  else if (totalGrams >= 2000) disc = 0.10;
-  else if (totalGrams >= 1000) disc = 0.05;
-
-  const finalBase = rawBase * (1 - disc);
-  const finalAmount = getConvertedAmount(finalBase);
-  const discText = disc > 0
-    ? ` (حسم ${Math.round(disc * 100)}%)`
+  const discText = discount > 0
+    ? ` (حسم ${Math.round(discount * 100)}%)`
     : "";
 
+  const currencyLabel = state.curr === "old" ? "قديمة" : "جديدة";
+
   quoteSummary.innerHTML =
-    `${state.cart.length} صنف • الوزن: <strong>${(totalGrams / 1000).toFixed(2)} كغ</strong>${discText} • الصافي: <strong class="text-amber-200">${finalAmount.toLocaleString("en-US")} ${getCurrencyLabel()}</strong>`;
+    `${state.cart.length} صنف &bull; الوزن: <strong>${(totalGrams / 1000).toFixed(2)} كغ</strong>${discText} &bull; الصافي: <strong class="text-amber-200">${totalSyp.toLocaleString("en-US")} ل.س ${currencyLabel}</strong>`;
 
   copyQuoteBtn.disabled = false;
   clearQuoteBtn.disabled = false;
@@ -266,7 +174,9 @@ function extractSpTodayRate(payload) {
   );
 
   if (!Number.isFinite(rawRate) || rawRate <= 0) {
-    throw new Error("تعذر قراءة البيانات من الخادم");
+    throw new Error(
+      "لم يتم العثور على سعر بيع الدولار في استجابة API"
+    );
   }
 
   return rawRate > 1000 ? rawRate / 100 : rawRate;
@@ -292,7 +202,7 @@ async function syncFromSheet() {
     try {
       data = await res.json();
     } catch (_) {
-      throw new Error(`استجابة غير صالحة (HTTP ${res.status})`);
+      throw new Error(`استجابة غير صالحة من API (HTTP ${res.status})`);
     }
 
     if (!res.ok) {
@@ -306,7 +216,9 @@ async function syncFromSheet() {
 
     try {
       localStorage.setItem("odorata_rate", String(apiRate));
-    } catch (e) {}
+    } catch (e) {
+      console.warn("تعذر حفظ سعر الصرف محلياً:", e);
+    }
 
     const updatedAt =
       data?.data?.currency?.updated_at ||
@@ -321,18 +233,18 @@ async function syncFromSheet() {
     renderTable();
     renderQuote();
 
-    syncBadge.innerHTML =
-      `آخر تحديث: <span dir="ltr">${state.date}</span>`;
+    syncBadge.textContent = `آخر تحديث: ${state.date}`;
 
     showToast("تم تحديث الأسعار بنجاح");
 
   } catch (apiErr) {
-    console.error("API error:", apiErr);
+    console.error("SP-Today API error:", apiErr);
 
-    syncBadge.textContent =
-      `تعذر التحديث — آخر تحديث محفوظ: ${state.date}`;
+    syncBadge.textContent = `تعذر التحديث — آخر تحديث: ${state.date}`;
 
-    showToast("فشل تحديث الأسعار، يرجى المحاولة لاحقاً");
+    showToast(
+      `فشل تحديث الأسعار: ${apiErr.message || "خطأ غير معروف"}`
+    );
 
   } finally {
     syncBtn.disabled = false;
@@ -370,8 +282,8 @@ document.querySelectorAll(".curr-btn").forEach(btn => {
 
     document.querySelectorAll(".curr-btn").forEach(b => {
       b.className = b === btn
-        ? "curr-btn px-4 py-2 rounded-lg text-xs font-semibold gold-bg text-white"
-        : "curr-btn px-4 py-2 rounded-lg text-xs font-semibold bg-stone-800 text-stone-300";
+        ? "curr-btn px-3 py-2 rounded-lg text-xs font-semibold gold-bg text-white"
+        : "curr-btn px-3 py-2 rounded-lg text-xs font-semibold bg-stone-800 text-stone-300";
     });
 
     renderTable();
@@ -400,29 +312,22 @@ clearQuoteBtn.addEventListener("click", () => {
 copyQuoteBtn.addEventListener("click", () => {
   if (!state.cart.length) return;
 
-  const totalGrams = state.cart.reduce((s, x) => s + x.grams, 0);
-  const rawBase = state.cart.reduce((s, x) => s + x.usd, 0);
+  const { totalGrams, discount, totalSyp } = getCartTotals();
+  const multiplier = state.curr === "old" ? 100 : 1;
+  const currencyLabel = state.curr === "old" ? "قديمة" : "جديدة";
 
-  let disc = 0;
+  const lines = state.cart.map(x => {
+    const price = Math.round(x.usd * state.rate * multiplier);
 
-  if (totalGrams >= 5000) disc = 0.13;
-  else if (totalGrams >= 2000) disc = 0.10;
-  else if (totalGrams >= 1000) disc = 0.05;
-
-  const finalBase = rawBase * (1 - disc);
-  const finalAmount = getConvertedAmount(finalBase);
-  const label = getCurrencyLabel();
-
-  const lines = state.cart.map(x =>
-    `- ${x.name} (${x.grams}g): ${getConvertedAmount(x.usd).toLocaleString("en-US")} ل.س`
-  );
+    return `- ${x.name} (${x.grams}g): ${price.toLocaleString("en-US")} ل.س ${currencyLabel}`;
+  });
 
   const msg = [
     "عرض سعر عطور أودوراتا (ODORATA)",
     ...lines,
     `الوزن الإجمالي: ${(totalGrams / 1000).toFixed(2)} كغ`,
-    disc > 0 ? `حسم الكميات: ${Math.round(disc * 100)}%` : null,
-    `الإجمالي الصافي: ${finalAmount.toLocaleString("en-US")} ${label}`
+    discount > 0 ? `حسم الكميات: ${Math.round(discount * 100)}%` : null,
+    `الإجمالي الصافي: ${totalSyp.toLocaleString("en-US")} ل.س ${currencyLabel}`
   ].filter(Boolean).join("\n");
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -458,3 +363,4 @@ document.getElementById("syncBtn").addEventListener("click", syncFromSheet);
 renderTable();
 renderQuote();
 syncFromSheet();
+```
