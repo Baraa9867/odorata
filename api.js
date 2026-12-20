@@ -1,4 +1,3 @@
-```javascript
 const DEFAULT_RATE = 158.75;
 
 const SP_TODAY_API_URL =
@@ -362,5 +361,3 @@ document.getElementById("syncBtn").addEventListener("click", syncFromSheet);
 
 renderTable();
 renderQuote();
-syncFromSheet();
-```
