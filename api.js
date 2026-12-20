@@ -1,4 +1,3 @@
-
 const DEFAULT_RATE = 158.75;
 const SHEET_ID = "10yI7gdM9KNwPUOvmUWQrh0qlqln1QeRfhbjmPFTH9OQ";
 
@@ -124,7 +123,7 @@ let state = {
   cat: "all",
   search: "",
   newOnly: false,
-  curr: "both",
+  curr: "new",
   cart: []
 };
 
@@ -135,8 +134,6 @@ try {
   }
 } catch (e) {}
 
-const rateInput = document.getElementById("rateInput");
-const oldRatePreview = document.getElementById("oldRatePreview");
 const searchInput = document.getElementById("searchInput");
 const newOnlyCheck = document.getElementById("newOnlyCheck");
 const tableBody = document.getElementById("tableBody");
@@ -149,31 +146,25 @@ const copyQuoteBtn = document.getElementById("copyQuoteBtn");
 const clearQuoteBtn = document.getElementById("clearQuoteBtn");
 const toastEl = document.getElementById("toast");
 
-rateInput.value = state.rate;
-
 function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.remove("opacity-0");
   setTimeout(() => toastEl.classList.add("opacity-0"), 2400);
 }
 
-function formatPriceCell(usd) {
-  const newSyp = Math.round(usd * state.rate);
-  const oldSyp = Math.round(usd * state.rate * 100);
+function getConvertedAmount(baseValue) {
+  return state.curr === "old"
+    ? Math.round(baseValue * state.rate * 100)
+    : Math.round(baseValue * state.rate);
+}
 
-  if (state.curr === "new") {
-    return `<div class="font-bold text-amber-200">${newSyp.toLocaleString("en-US")} ل.س</div>`;
-  }
+function getCurrencyLabel() {
+  return state.curr === "old" ? "ل.س قديمة" : "ل.س جديدة";
+}
 
-  if (state.curr === "old") {
-    return `<div class="font-bold text-amber-200">${oldSyp.toLocaleString("en-US")} ل.س</div>`;
-  }
-
-  if (state.curr === "both_old") {
-    return `<div class="text-[11px] text-stone-300 font-semibold border-b border-stone-800 pb-0.5 mb-0.5" dir="ltr">$${usd.toFixed(2)}</div><div class="font-bold text-amber-200 text-xs">${oldSyp.toLocaleString("en-US")} ل.س</div>`;
-  }
-
-  return `<div class="text-[11px] text-stone-300 font-semibold border-b border-stone-800 pb-0.5 mb-0.5" dir="ltr">$${usd.toFixed(2)}</div><div class="font-bold text-amber-200 text-xs">${newSyp.toLocaleString("en-US")} ل.س</div>`;
+function formatPriceCell(baseValue) {
+  const amount = getConvertedAmount(baseValue);
+  return `<div class="font-bold text-amber-200">${amount.toLocaleString("en-US")} ل.س</div>`;
 }
 
 function getRows() {
@@ -199,14 +190,11 @@ function getRows() {
 }
 
 function renderTable() {
-  oldRatePreview.textContent =
-    Math.round(state.rate * 100).toLocaleString("en-US");
-
-  const minPkg = Math.round(1.5 * state.rate);
-  const maxPkg = Math.round(3.0 * state.rate);
+  const minPkg = getConvertedAmount(1.5);
+  const maxPkg = getConvertedAmount(3.0);
 
   pkgNoteSyp.textContent =
-    `${minPkg.toLocaleString("en-US")} إلى ${maxPkg.toLocaleString("en-US")} ل.س جديدة`;
+    `${minPkg.toLocaleString("en-US")} إلى ${maxPkg.toLocaleString("en-US")} ${getCurrencyLabel()}`;
 
   const rows = getRows();
 
@@ -246,7 +234,7 @@ function renderQuote() {
   }
 
   const totalGrams = state.cart.reduce((s, x) => s + x.grams, 0);
-  const rawUsd = state.cart.reduce((s, x) => s + x.usd, 0);
+  const rawBase = state.cart.reduce((s, x) => s + x.usd, 0);
 
   let disc = 0;
 
@@ -254,21 +242,20 @@ function renderQuote() {
   else if (totalGrams >= 2000) disc = 0.10;
   else if (totalGrams >= 1000) disc = 0.05;
 
-  const finalUsd = rawUsd * (1 - disc);
-  const finalNewSyp = Math.round(finalUsd * state.rate);
+  const finalBase = rawBase * (1 - disc);
+  const finalAmount = getConvertedAmount(finalBase);
   const discText = disc > 0
     ? ` (حسم ${Math.round(disc * 100)}%)`
     : "";
 
   quoteSummary.innerHTML =
-    `${state.cart.length} صنف &bull; الوزن: <strong>${(totalGrams / 1000).toFixed(2)} كغ</strong>${discText} &bull; الصافي: <strong class="text-amber-200">${finalNewSyp.toLocaleString("en-US")} ل.س جديدة</strong> (<span dir="ltr">$${finalUsd.toFixed(2)}</span>)`;
+    `${state.cart.length} صنف • الوزن: <strong>${(totalGrams / 1000).toFixed(2)} كغ</strong>${discText} • الصافي: <strong class="text-amber-200">${finalAmount.toLocaleString("en-US")} ${getCurrencyLabel()}</strong>`;
 
   copyQuoteBtn.disabled = false;
   clearQuoteBtn.disabled = false;
 }
 
 function extractSpTodayRate(payload) {
-  // Documented response: data.currency.cities.damascus.sell
   if (payload?.ok !== true) {
     const apiMessage = payload?.error?.message;
     throw new Error(apiMessage || "رفض API الطلب أو أعاد استجابة غير صحيحة");
@@ -279,17 +266,14 @@ function extractSpTodayRate(payload) {
   );
 
   if (!Number.isFinite(rawRate) || rawRate <= 0) {
-    throw new Error(
-      "لم يتم العثور على سعر بيع الدولار لمدينة دمشق في استجابة API"
-    );
+    throw new Error("تعذر قراءة البيانات من الخادم");
   }
 
-  // API returns the old SYP scale; the app uses new SYP.
   return rawRate > 1000 ? rawRate / 100 : rawRate;
 }
 
 async function syncFromSheet() {
-  syncBadge.textContent = "جاري الاتصال بـ API...";
+  syncBadge.textContent = "جاري تحديث الأسعار...";
 
   const syncBtn = document.getElementById("syncBtn");
   syncBtn.disabled = true;
@@ -308,7 +292,7 @@ async function syncFromSheet() {
     try {
       data = await res.json();
     } catch (_) {
-      throw new Error(`استجابة غير صالحة من API (HTTP ${res.status})`);
+      throw new Error(`استجابة غير صالحة (HTTP ${res.status})`);
     }
 
     if (!res.ok) {
@@ -319,13 +303,10 @@ async function syncFromSheet() {
     const apiRate = extractSpTodayRate(data);
 
     state.rate = apiRate;
-    rateInput.value = apiRate;
 
     try {
       localStorage.setItem("odorata_rate", String(apiRate));
-    } catch (e) {
-      console.warn("تعذر حفظ سعر الصرف محلياً:", e);
-    }
+    } catch (e) {}
 
     const updatedAt =
       data?.data?.currency?.updated_at ||
@@ -341,54 +322,23 @@ async function syncFromSheet() {
     renderQuote();
 
     syncBadge.innerHTML =
-      `متصل بـ API: <span dir="ltr">${state.date}</span>`;
+      `آخر تحديث: <span dir="ltr">${state.date}</span>`;
 
-    showToast(`تم تحديث سعر الدولار: ${apiRate.toFixed(2)} ل.س جديدة`);
+    showToast("تم تحديث الأسعار بنجاح");
 
   } catch (apiErr) {
-    console.error("SP-Today API error:", apiErr);
+    console.error("API error:", apiErr);
 
     syncBadge.textContent =
-      `تعذر التحديث — آخر سعر محفوظ: ${state.date}`;
+      `تعذر التحديث — آخر تحديث محفوظ: ${state.date}`;
 
-    showToast(
-      `فشل تحديث السعر: ${apiErr.message || "خطأ غير معروف"}`
-    );
+    showToast("فشل تحديث الأسعار، يرجى المحاولة لاحقاً");
 
   } finally {
     syncBtn.disabled = false;
     syncBtn.classList.remove("opacity-50", "cursor-not-allowed");
   }
 }
-
-rateInput.addEventListener("input", () => {
-  const v = parseFloat(rateInput.value);
-
-  if (!isNaN(v) && v > 0) {
-    state.rate = v;
-
-    try {
-      localStorage.setItem("odorata_rate", String(v));
-    } catch (e) {}
-
-    renderTable();
-    renderQuote();
-  }
-});
-
-document.getElementById("resetRateBtn").addEventListener("click", () => {
-  state.rate = DEFAULT_RATE;
-  rateInput.value = DEFAULT_RATE;
-
-  try {
-    localStorage.setItem("odorata_rate", String(DEFAULT_RATE));
-  } catch (e) {}
-
-  renderTable();
-  renderQuote();
-
-  showToast("تمت استعادة السعر الافتراضي");
-});
 
 searchInput.addEventListener("input", () => {
   state.search = searchInput.value;
@@ -420,11 +370,12 @@ document.querySelectorAll(".curr-btn").forEach(btn => {
 
     document.querySelectorAll(".curr-btn").forEach(b => {
       b.className = b === btn
-        ? "curr-btn px-3 py-2 rounded-lg text-xs font-semibold gold-bg text-white"
-        : "curr-btn px-3 py-2 rounded-lg text-xs font-semibold bg-stone-800 text-stone-300";
+        ? "curr-btn px-4 py-2 rounded-lg text-xs font-semibold gold-bg text-white"
+        : "curr-btn px-4 py-2 rounded-lg text-xs font-semibold bg-stone-800 text-stone-300";
     });
 
     renderTable();
+    renderQuote();
   });
 });
 
@@ -450,7 +401,7 @@ copyQuoteBtn.addEventListener("click", () => {
   if (!state.cart.length) return;
 
   const totalGrams = state.cart.reduce((s, x) => s + x.grams, 0);
-  const rawUsd = state.cart.reduce((s, x) => s + x.usd, 0);
+  const rawBase = state.cart.reduce((s, x) => s + x.usd, 0);
 
   let disc = 0;
 
@@ -458,11 +409,12 @@ copyQuoteBtn.addEventListener("click", () => {
   else if (totalGrams >= 2000) disc = 0.10;
   else if (totalGrams >= 1000) disc = 0.05;
 
-  const finalUsd = rawUsd * (1 - disc);
-  const finalNewSyp = Math.round(finalUsd * state.rate);
+  const finalBase = rawBase * (1 - disc);
+  const finalAmount = getConvertedAmount(finalBase);
+  const label = getCurrencyLabel();
 
   const lines = state.cart.map(x =>
-    `- ${x.name} (${x.grams}g): ${Math.round(x.usd * state.rate).toLocaleString("en-US")} ل.س`
+    `- ${x.name} (${x.grams}g): ${getConvertedAmount(x.usd).toLocaleString("en-US")} ل.س`
   );
 
   const msg = [
@@ -470,7 +422,7 @@ copyQuoteBtn.addEventListener("click", () => {
     ...lines,
     `الوزن الإجمالي: ${(totalGrams / 1000).toFixed(2)} كغ`,
     disc > 0 ? `حسم الكميات: ${Math.round(disc * 100)}%` : null,
-    `الإجمالي الصافي: ${finalNewSyp.toLocaleString("en-US")} ل.س جديدة ($${finalUsd.toFixed(2)})`
+    `الإجمالي الصافي: ${finalAmount.toLocaleString("en-US")} ${label}`
   ].filter(Boolean).join("\n");
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
