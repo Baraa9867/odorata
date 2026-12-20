@@ -1,164 +1,358 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ODORATA Fragrance Oils | قائمة الأسعار الحية</title>
+
+  <title>ODORATA Fragrance Oils | قائمة الأسعار</title>
+
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
   <style>
     body {
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
       background-color: #0d0b09;
       color: #f3efe9;
     }
+
     .gold-border { border-color: #8c7355; }
     .gold-text { color: #d4b895; }
     .gold-bg { background-color: #8c7355; }
     .card-bg { background-color: #171411; }
     .surface-bg { background-color: #211c17; }
+
     @media print {
-      body { background: #ffffff !important; color: #111111 !important; }
-      .no-print { display: none !important; }
-      .card-bg, .surface-bg { background: #ffffff !important; color: #111111 !important; border-color: #cccccc !important; }
-      .gold-text { color: #111111 !important; }
-      table { width: 100%; border-collapse: collapse; }
-      th, td { border: 1px solid #dddddd !important; color: #111111 !important; padding: 6px !important; }
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .card-bg, .surface-bg {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border-color: #cccccc !important;
+      }
+
+      .gold-text {
+        color: #111111 !important;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th, td {
+        border: 1px solid #dddddd !important;
+        color: #111111 !important;
+        padding: 6px !important;
+      }
     }
   </style>
 </head>
+
 <body class="min-h-screen pb-28">
+
   <!-- Header -->
   <header class="card-bg border-b border-stone-800 sticky top-0 z-30 shadow-lg">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+
       <div class="flex items-center gap-3">
-        <img src="odorata_logo.png" alt="Odorata Logo" class="h-12 w-auto rounded">
+        <img
+          src="odorata_logo.png"
+          alt="Odorata Logo"
+          class="h-12 w-auto rounded"
+        >
+
         <div>
-          <h1 class="text-lg sm:text-xl font-bold gold-text leading-tight">قائمة أسعار عطور أودوراتا VIP</h1>
-          <p class="text-xs text-stone-400">حمص | باب السباع • <span dir="ltr">+963 962 357 237</span></p>
+          <h1 class="text-lg sm:text-xl font-bold gold-text leading-tight">
+            قائمة أسعار عطور أودوراتا VIP
+          </h1>
+
+          <p class="text-xs text-stone-400">
+            حمص | باب السباع &bull;
+            <span dir="ltr">+963 962 357 237</span>
+          </p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 no-print">
-        <span id="syncBadge" class="text-xs px-2.5 py-1 rounded-full bg-stone-800 text-stone-300 border border-stone-700">
-          التاريخ: <span id="rateDate" dir="ltr">2026-12-16</span>
+
+        <span
+          id="syncBadge"
+          class="text-xs px-2.5 py-1 rounded-full bg-stone-800 text-stone-300 border border-stone-700"
+        >
+          آخر تحديث:
+          <span id="rateDate" dir="ltr">2026-12-16</span>
         </span>
-        <button id="syncBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700 transition">
+
+        <button
+          id="syncBtn"
+          type="button"
+          class="text-xs px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700 transition"
+        >
           تحديث الأسعار
         </button>
-        <button id="printBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg gold-bg hover:opacity-90 text-white font-semibold transition">
+
+        <button
+          id="printBtn"
+          type="button"
+          class="text-xs px-3 py-1.5 rounded-lg gold-bg hover:opacity-90 text-white font-semibold transition"
+        >
           طباعة / حفظ PDF
         </button>
+
       </div>
     </div>
   </header>
 
   <main class="max-w-6xl mx-auto px-4 pt-5 space-y-5">
-    <!-- Control Bar -->
+
+    <!-- Search and Currency -->
     <section class="card-bg border border-stone-800 rounded-xl p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-end no-print">
-      <div class="md:col-span-8">
-        <label for="searchInput" class="block text-xs text-stone-400 mb-1">بحث باسم العطر أو الرقم</label>
-        <input id="searchInput" type="text" placeholder="ابحث مثلاً: سوفاج، إيدول، مسك، 05..."
-          class="w-full surface-bg border border-stone-700 rounded-lg px-3 py-2 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500">
+
+      <div class="md:col-span-6">
+
+        <label
+          for="searchInput"
+          class="block text-xs text-stone-400 mb-1"
+        >
+          بحث باسم العطر أو الرقم
+        </label>
+
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="ابحث مثلاً: سوفاج، إيدول، مسك، 05..."
+          class="w-full surface-bg border border-stone-700 rounded-lg px-3 py-2 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500"
+        >
+
       </div>
 
-      <div class="md:col-span-4 flex flex-wrap gap-2 justify-start md:justify-end">
-        <button data-curr="new" class="curr-btn px-4 py-2 rounded-lg text-xs font-semibold gold-bg text-white">ل.س جديدة</button>
-        <button data-curr="old" class="curr-btn px-4 py-2 rounded-lg text-xs font-semibold bg-stone-800 text-stone-300">ل.س قديمة</button>
+      <div class="md:col-span-6 flex flex-wrap gap-2 justify-start md:justify-end">
+
+        <button
+          data-curr="new"
+          class="curr-btn px-4 py-2 rounded-lg text-xs font-semibold gold-bg text-white"
+        >
+          الليرة السورية الجديدة
+        </button>
+
+        <button
+          data-curr="old"
+          class="curr-btn px-4 py-2 rounded-lg text-xs font-semibold bg-stone-800 text-stone-300"
+        >
+          الليرة السورية القديمة
+        </button>
+
       </div>
     </section>
 
     <!-- Category Tabs -->
     <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+
       <div class="flex flex-wrap gap-2" id="catTabs">
-        <button data-cat="all" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold gold-bg text-white">الكل (96)</button>
-        <button data-cat="men" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-stone-800 text-stone-300">الرجالية (42)</button>
-        <button data-cat="women" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-stone-800 text-stone-300">النسائية (29)</button>
-        <button data-cat="oriental" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-stone-800 text-stone-300">الشرقية (25)</button>
+
+        <button
+          data-cat="all"
+          class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold gold-bg text-white"
+        >
+          الكل (96)
+        </button>
+
+        <button
+          data-cat="men"
+          class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-stone-800 text-stone-300"
+        >
+          الرجالية (42)
+        </button>
+
+        <button
+          data-cat="women"
+          class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-stone-800 text-stone-300"
+        >
+          النسائية (29)
+        </button>
+
+        <button
+          data-cat="oriental"
+          class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-stone-800 text-stone-300"
+        >
+          الشرقية (25)
+        </button>
+
       </div>
+
       <label class="inline-flex items-center gap-2 text-xs text-stone-300 cursor-pointer select-none">
-        <input id="newOnlyCheck" type="checkbox" class="rounded bg-stone-800 border-stone-700 text-amber-600 focus:ring-0">
+
+        <input
+          id="newOnlyCheck"
+          type="checkbox"
+          class="rounded bg-stone-800 border-stone-700 text-amber-600 focus:ring-0"
+        >
+
         <span>عرض الأصناف الجديدة فقط</span>
+
       </label>
     </div>
 
     <!-- Price Table -->
     <section class="card-bg border border-stone-800 rounded-xl overflow-hidden shadow-xl">
+
       <div class="overflow-x-auto">
+
         <table class="w-full text-right border-collapse">
+
           <thead>
             <tr class="surface-bg border-b border-stone-700 text-xs text-stone-300">
+
               <th class="py-3 px-3 text-center w-12">NO</th>
               <th class="py-3 px-3">القسم / الحالة</th>
               <th class="py-3 px-3">اسم العطر</th>
+
               <th class="py-3 px-3 text-center" dir="ltr">100g</th>
               <th class="py-3 px-3 text-center" dir="ltr">250g</th>
               <th class="py-3 px-3 text-center" dir="ltr">500g</th>
               <th class="py-3 px-3 text-center" dir="ltr">1000g</th>
+
             </tr>
           </thead>
-          <tbody id="tableBody" class="divide-y divide-stone-800/80 text-sm"></tbody>
+
+          <tbody
+            id="tableBody"
+            class="divide-y divide-stone-800/80 text-sm"
+          ></tbody>
+
         </table>
       </div>
-      <div id="emptyState" class="hidden py-10 text-center text-stone-400 text-sm">
+
+      <div
+        id="emptyState"
+        class="hidden py-10 text-center text-stone-400 text-sm"
+      >
         لا توجد نتائج مطابقة لبحثك.
       </div>
+
     </section>
 
-    <!-- Quantity Discounts & Packaging Note -->
+    <!-- Discounts and Packaging -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
       <div class="card-bg border border-stone-800 rounded-xl p-4">
-        <h2 class="text-sm font-bold gold-text mb-3">عرض خاص على الكميات (يحتسب على إجمالي الوزن)</h2>
+
+        <h2 class="text-sm font-bold gold-text mb-3">
+          عرض خاص على الكميات (يحتسب على إجمالي الوزن)
+        </h2>
+
         <div class="space-y-2 text-xs sm:text-sm">
+
           <div class="flex justify-between items-center surface-bg px-3 py-2 rounded-lg">
             <span>عند شراء تشكيلة عطور بإجمالي 1 كيلو</span>
             <span class="px-2.5 py-0.5 rounded gold-bg text-white font-bold">حسم 5%</span>
           </div>
+
           <div class="flex justify-between items-center surface-bg px-3 py-2 rounded-lg">
             <span>عند شراء تشكيلة عطور بإجمالي 2 كيلو</span>
             <span class="px-2.5 py-0.5 rounded gold-bg text-white font-bold">حسم 10%</span>
           </div>
+
           <div class="flex justify-between items-center surface-bg px-3 py-2 rounded-lg">
             <span>عند شراء تشكيلة عطور بإجمالي 5 كيلو</span>
             <span class="px-2.5 py-0.5 rounded gold-bg text-white font-bold">حسم 13%</span>
           </div>
+
         </div>
       </div>
 
       <div class="card-bg border border-stone-800 rounded-xl p-4 flex flex-col justify-between">
+
         <div>
-          <h2 class="text-sm font-bold gold-text mb-2">ملاحظة العبوات</h2>
+
+          <h2 class="text-sm font-bold gold-text mb-2">
+            ملاحظة العبوات
+          </h2>
+
           <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
-            العبوات الأساسية بلاستيكية، وعند طلب عبوات ألمنيوم تضاف تكلفة من <span id="pkgNoteSyp" class="font-semibold text-amber-200">238 إلى 476 ل.س جديدة</span> حسب الحجم.
+            العبوات الأساسية بلاستيكية، وعند طلب عبوات ألمنيوم تضاف تكلفة حسب الحجم.
+            <span
+              id="pkgNoteSyp"
+              class="font-semibold text-amber-200"
+            >
+              —
+            </span>
           </p>
+
         </div>
+
         <p class="text-[11px] text-stone-400 mt-3 pt-2 border-t border-stone-800">
           اضغط على أي سعر في الجدول لإضافته مباشرة إلى حاسبة الفاتورة السريعة بالأسفل.
         </p>
+
       </div>
     </section>
+
   </main>
 
   <!-- Quick Quote Bar -->
-  <div id="quoteBar" class="fixed bottom-0 inset-x-0 card-bg border-t border-stone-700 shadow-2xl z-40 no-print">
+  <div
+    id="quoteBar"
+    class="fixed bottom-0 inset-x-0 card-bg border-t border-stone-700 shadow-2xl z-40 no-print"
+  >
+
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+
       <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm">
-        <span class="font-bold gold-text">حاسبة الطلب السريع:</span>
-        <span id="quoteSummary" class="text-stone-300">اختر أي وزن من الجدول لإضافته</span>
+
+        <span class="font-bold gold-text">
+          حاسبة الطلب السريع:
+        </span>
+
+        <span
+          id="quoteSummary"
+          class="text-stone-300"
+        >
+          اختر أي وزن من الجدول لإضافته
+        </span>
+
       </div>
+
       <div class="flex items-center gap-2">
-        <button id="copyQuoteBtn" type="button" class="px-3 py-1.5 rounded-lg gold-bg text-white text-xs font-semibold hover:opacity-90 disabled:opacity-40" disabled>
+
+        <button
+          id="copyQuoteBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg gold-bg text-white text-xs font-semibold hover:opacity-90 disabled:opacity-40"
+          disabled
+        >
           نسخ رسالة للزبون
         </button>
-        <button id="clearQuoteBtn" type="button" class="px-3 py-1.5 rounded-lg bg-stone-800 text-stone-300 text-xs hover:bg-stone-700 disabled:opacity-40" disabled>
+
+        <button
+          id="clearQuoteBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg bg-stone-800 text-stone-300 text-xs hover:bg-stone-700 disabled:opacity-40"
+          disabled
+        >
           مسح
         </button>
+
       </div>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 px-4 py-2 rounded-lg bg-amber-600 text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity z-50"></div>
+  <div
+    id="toast"
+    class="fixed top-16 left-1/2 -translate-x-1/2 px-4 py-2 rounded-lg bg-amber-600 text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity z-50"
+  ></div>
 
   <script src="api.js"></script>
+
 </body>
 </html>
+```
