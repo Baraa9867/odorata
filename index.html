@@ -34,7 +34,7 @@
         <img src="odorata_logo.png" alt="Odorata Logo" class="h-12 w-auto rounded">
         <div>
           <h1 class="text-lg sm:text-xl font-bold gold-text leading-tight">قائمة أسعار عطور أودوراتا VIP</h1>
-          <p class="text-xs text-stone-400">حمص | باب السباع &bull; <span dir="ltr">+963 962 357 237</span></p>
+          <p class="text-xs text-stone-400">حمص | باب السباع • <span dir="ltr">+963 962 357 237</span></p>
         </div>
       </div>
 
@@ -43,7 +43,7 @@
           التاريخ: <span id="rateDate" dir="ltr">2026-12-16</span>
         </span>
         <button id="syncBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700 transition">
-          تحديث من API الليرة اليوم
+          تحديث الأسعار
         </button>
         <button id="printBtn" type="button" class="text-xs px-3 py-1.5 rounded-lg gold-bg hover:opacity-90 text-white font-semibold transition">
           طباعة / حفظ PDF
@@ -55,29 +55,15 @@
   <main class="max-w-6xl mx-auto px-4 pt-5 space-y-5">
     <!-- Control Bar -->
     <section class="card-bg border border-stone-800 rounded-xl p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-end no-print">
-      <div class="md:col-span-4">
-        <label for="rateInput" class="block text-xs text-stone-400 mb-1">سعر الصرف المعتمد (ل.س جديدة / دولار)</label>
-        <div class="flex items-center gap-2">
-          <input id="rateInput" type="number" step="0.25" min="1" value="158.75"
-            class="w-full surface-bg border border-stone-700 rounded-lg px-3 py-2 text-sm font-bold text-amber-200 focus:outline-none focus:border-amber-500" dir="ltr">
-          <button id="resetRateBtn" type="button" class="px-3 py-2 text-xs rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 whitespace-nowrap">
-            افتراضي
-          </button>
-        </div>
-        <p class="text-[11px] text-stone-400 mt-1">المعادل بالقديمة: <strong id="oldRatePreview" class="text-stone-200" dir="ltr">15,875</strong> ل.س</p>
-      </div>
-
-      <div class="md:col-span-4">
+      <div class="md:col-span-8">
         <label for="searchInput" class="block text-xs text-stone-400 mb-1">بحث باسم العطر أو الرقم</label>
         <input id="searchInput" type="text" placeholder="ابحث مثلاً: سوفاج، إيدول، مسك، 05..."
           class="w-full surface-bg border border-stone-700 rounded-lg px-3 py-2 text-sm text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500">
       </div>
 
       <div class="md:col-span-4 flex flex-wrap gap-2 justify-start md:justify-end">
-        <button data-curr="both" class="curr-btn px-3 py-2 rounded-lg text-xs font-semibold gold-bg text-white">دولار + ل.س جديدة</button>
-        <button data-curr="both_old" class="curr-btn px-3 py-2 rounded-lg text-xs font-semibold bg-stone-800 text-stone-300">دولار + ل.س قديمة</button>
-        <button data-curr="new" class="curr-btn px-3 py-2 rounded-lg text-xs font-semibold bg-stone-800 text-stone-300">ل.س جديدة</button>
-        <button data-curr="old" class="curr-btn px-3 py-2 rounded-lg text-xs font-semibold bg-stone-800 text-stone-300">ل.س قديمة</button>
+        <button data-curr="new" class="curr-btn px-4 py-2 rounded-lg text-xs font-semibold gold-bg text-white">ل.س جديدة</button>
+        <button data-curr="old" class="curr-btn px-4 py-2 rounded-lg text-xs font-semibold bg-stone-800 text-stone-300">ل.س قديمة</button>
       </div>
     </section>
 
@@ -142,8 +128,7 @@
         <div>
           <h2 class="text-sm font-bold gold-text mb-2">ملاحظة العبوات</h2>
           <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
-            العبوات الأساسية بلاستيكية، وعند طلب عبوات ألمنيوم تضاف تكلفة من <span dir="ltr" class="font-semibold text-amber-200">$1.50</span> إلى <span dir="ltr" class="font-semibold text-amber-200">$3.00</span> حسب الحجم
-            (ما يعادل <span id="pkgNoteSyp" class="font-semibold text-amber-200">238 إلى 476 ل.س جديدة</span>).
+            العبوات الأساسية بلاستيكية، وعند طلب عبوات ألمنيوم تضاف تكلفة من <span id="pkgNoteSyp" class="font-semibold text-amber-200">238 إلى 476 ل.س جديدة</span> حسب الحجم.
           </p>
         </div>
         <p class="text-[11px] text-stone-400 mt-3 pt-2 border-t border-stone-800">
